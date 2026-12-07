@@ -1,0 +1,34 @@
+LEAFLET VERIFICATION SYSTEM - QUICK SETUP
+==========================================
+
+Requirements: PHP 8.3+ (with pdo_sqlite, mbstring, gd, fileinfo, intl, zip
+extensions enabled) and Composer. No MySQL or Node.js needed: the app uses
+SQLite and the CSS/JS assets are already built.
+
+Open a terminal in this folder and run:
+
+  composer install
+  copy .env.example .env              (Linux/macOS: cp .env.example .env)
+  php artisan key:generate
+  type nul > database\database.sqlite (Linux/macOS: touch database/database.sqlite)
+  php artisan migrate --seed
+  php artisan storage:link
+  php artisan serve
+
+Then open:
+  Public verification portal:  http://127.0.0.1:8000
+  Staff/admin login:           http://127.0.0.1:8000/login
+
+Demo logins (password for all: Password@123)
+  superadmin@leaflet.test   Super Administrator
+  admin@leaflet.test        Administrator
+  staff@leaflet.test        Verification Officer
+
+The seeder also creates sample leaflets and verification history, so the
+dashboard and reports have data straight away. To try a public check, copy
+a reference number (e.g. UNI/LEAF/2026/000001) from Leaflets in the admin
+area and paste it on the public portal.
+
+Run the automated tests with:  php artisan test
+
+Full documentation (features, roles, MySQL setup, etc.) is in README.md.
